@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Security - Tu Seguridad, Nuestra Misión</title>
+    
+    <!-- Tailwind CSS para los estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons para la iconografía -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* Ocultar secciones por defecto para simular pestañas */
+        #services, #about, #contact {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-200 selection:bg-white selection:text-black antialiased">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- Se reemplazó el icono genérico por tu imagen -->
+                <img src="icono.jpeg" alt="Nexus Icon" class="w-8 h-8 object-contain" onerror="this.onerror=null; this.style.display='none';">
+                <span class="font-serif font-bold tracking-widest text-white uppercase text-lg">Nexus</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+                <a href="#home" class="hover:text-white transition-colors">Inicio</a>
+                <a href="#services" class="hover:text-white transition-colors">Servicios</a>
+                <a href="#about" class="hover:text-white transition-colors">Nosotros</a>
+                <a href="#contact" class="px-5 py-2 border border-white/30 hover:border-white text-white hover:bg-white hover:text-black transition-all duration-300">
+                    Contáctanos
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+                <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-black border-b border-white/10 flex flex-col px-4 py-4 space-y-4">
+            <a href="#home" class="text-gray-300 hover:text-white">Inicio</a>
+            <a href="#services" class="text-gray-300 hover:text-white">Servicios</a>
+            <a href="#about" class="text-gray-300 hover:text-white">Nosotros</a>
+            <a href="#contact" class="text-white border border-white/30 p-2 text-center">Contáctanos</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Patterns -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gray-600 via-black to-black"></div>
+            <div class="absolute w-full h-full" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 50px 50px;"></div>
+        </div>
+
+        <div class="container mx-auto px-4 z-10 flex flex-col items-center mt-20">
+            <!-- Nexus Logo Real (Nuevo Icono) -->
+            <div class="flex flex-col items-center justify-center mb-12">
+                <img src="icono.jpeg" alt="Nexus Security Logo" class="w-32 md:w-48 h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/000000/ffffff?text=Nexus+Icon';">
+                <h1 class="text-xl md:text-3xl font-serif font-bold tracking-widest text-white uppercase mt-4" style="font-family: Georgia, serif;">
+                    Nexus Security
+                </h1>
+            </div>
+            
+            <div class="max-w-3xl mx-auto text-center mt-8">
+                <h2 class="text-4xl md:text-6xl font-light text-white mb-6 leading-tight">
+                    Asegurando el futuro <br class="hidden md:block"/> de tu entorno digital
+                </h2>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 font-light">
+                    Soluciones de ciberseguridad corporativa diseñadas para blindar tus datos, proteger tu infraestructura y garantizar la continuidad de tu negocio.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#services" class="px-8 py-4 bg-white text-black font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
+                        Conoce nuestros servicios <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors">
+                        Evaluación Gratuita
+                    </a>
+                </div>
+            </div>
+
+            <!-- NUEVO: Estadísticas clave -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 w-full max-w-5xl border-t border-white/10 pt-12">
+                <div class="text-center">
+                    <h3 class="text-4xl font-bold text-white mb-2">99.9%</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Uptime Garantizado</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-4xl font-bold text-white mb-2">24/7</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Monitoreo Activo</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-4xl font-bold text-white mb-2">500+</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Empresas Protegidas</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-4xl font-bold text-white mb-2">0</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Brechas Exitosas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-neutral-950 border-t border-white/5 pt-32 min-h-screen">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="mb-16 md:flex justify-between items-end">
+                <div class="max-w-2xl">
+                    <h3 class="text-sm font-bold tracking-widest text-gray-500 uppercase mb-2">Áreas de Especialidad</h3>
+                    <h2 class="text-3xl md:text-4xl font-light text-white">Fortalecemos cada vector <br/> de ataque potencial</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Servicio 1 -->
+                <div class="bg-black border border-white/10 p-8 hover:border-white/40 transition-all duration-300 group cursor-default flex flex-col">
+                    <div class="transform group-hover:-translate-y-2 transition-transform duration-300 flex-grow">
+                        <i data-lucide="lock" class="w-8 h-8 mb-4 text-white"></i>
+                        <h4 class="text-xl font-medium text-white mb-3">Ciberseguridad Defensiva</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                            Protección integral de infraestructuras críticas contra amenazas avanzadas y ataques de día cero.
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-3 border-t border-white/10 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-gray-400"></i> Firewall Next-Gen</li>
+                            <li class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-gray-400"></i> Protección Endpoint</li>
+                            <li class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-gray-400"></i> Prevención DLP</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="bg-black border border-white/10 p-8 hover:border-white/40 transition-all duration-300 group cursor-default flex flex-col">
+                    <div class="transform group-hover:-translate-y-2 transition-transform duration-300 flex-grow">
+                        <i data-lucide="terminal-square" class="w-8 h-8 mb-4 text-white"></i>
+                        <h4 class="text-xl font-medium text-white mb-3">Auditoría y Pentesting</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                            Simulamos ataques del mundo real para identificar y corregir vulnerabilidades antes de que sean explotadas.
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-3 border-t border-white/10 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="code" class="w-4 h-4 text-gray-400"></i> Auditoría de Código</li>
+                            <li class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-gray-400"></i> Pentesting Web/Móvil</li>
+                            <li class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-gray-400"></i> Ingeniería Social</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="bg-black border border-white/10 p-8 hover:border-white/40 transition-all duration-300 group cursor-default flex flex-col">
+                    <div class="transform group-hover:-translate-y-2 transition-transform duration-300 flex-grow">
+                        <i data-lucide="network" class="w-8 h-8 mb-4 text-white"></i>
+                        <h4 class="text-xl font-medium text-white mb-3">Seguridad de Redes</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                            Monitoreo 24/7 y análisis de tráfico para asegurar la integridad de las comunicaciones corporativas.
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-3 border-t border-white/10 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="wifi" class="w-4 h-4 text-gray-400"></i> Redes Zero Trust</li>
+                            <li class="flex items-center gap-2"><i data-lucide="lock-keyhole" class="w-4 h-4 text-gray-400"></i> VPNs Corporativas</li>
+                            <li class="flex items-center gap-2"><i data-lucide="server" class="w-4 h-4 text-gray-400"></i> Segmentación Segura</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Servicio 4 -->
+                <div class="bg-black border border-white/10 p-8 hover:border-white/40 transition-all duration-300 group cursor-default flex flex-col">
+                    <div class="transform group-hover:-translate-y-2 transition-transform duration-300 flex-grow">
+                        <i data-lucide="activity" class="w-8 h-8 mb-4 text-white"></i>
+                        <h4 class="text-xl font-medium text-white mb-3">Respuesta a Incidentes</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                            Equipo de respuesta rápida para contener, mitigar y recuperar sistemas tras brechas de seguridad.
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-3 border-t border-white/10 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="search" class="w-4 h-4 text-gray-400"></i> Análisis Forense</li>
+                            <li class="flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-gray-400"></i> Mitigación Ransomware</li>
+                            <li class="flex items-center gap-2"><i data-lucide="database-backup" class="w-4 h-4 text-gray-400"></i> Recuperación Desastres</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NUEVO: Metodología -->
+            <div class="mt-20 border-t border-white/10 pt-16">
+                <h3 class="text-2xl font-light text-white mb-10 text-center">Nuestra Metodología de Trabajo</h3>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mx-auto mb-4 bg-white/5">
+                            <span class="text-xl font-bold text-white">1</span>
+                        </div>
+                        <h4 class="text-lg font-medium text-white mb-2">Evaluación y Diagnóstico</h4>
+                        <p class="text-sm text-gray-400 px-4">Auditamos su infraestructura actual para identificar vulnerabilidades críticas y puntos ciegos operativos.</p>
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mx-auto mb-4 bg-white/5">
+                            <span class="text-xl font-bold text-white">2</span>
+                        </div>
+                        <h4 class="text-lg font-medium text-white mb-2">Implementación Táctica</h4>
+                        <p class="text-sm text-gray-400 px-4">Desplegamos soluciones de seguridad a medida sin interrumpir la operatividad continua de su negocio.</p>
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mx-auto mb-4 bg-white/5">
+                            <span class="text-xl font-bold text-white">3</span>
+                        </div>
+                        <h4 class="text-lg font-medium text-white mb-2">Monitoreo Continuo</h4>
+                        <p class="text-sm text-gray-400 px-4">Vigilancia 24/7 de sus sistemas a través de nuestro SOC para neutralizar amenazas en tiempo real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Trust Section -->
+    <section id="about" class="py-24 bg-black pt-32 min-h-screen">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16 mb-20">
+                <div class="lg:w-1/2 relative w-full">
+                    <div class="aspect-square max-w-md mx-auto border border-white/20 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-white/5 animate-pulse"></div>
+                        <!-- Se reemplazó el icono genérico en Nosotros por tu imagen con opacidad -->
+                        <img src="icono.jpeg" alt="Nexus Shield" class="w-48 h-48 object-contain opacity-20 mix-blend-screen" onerror="this.onerror=null; this.style.display='none';">
+                        <!-- Decorative elements -->
+                        <div class="absolute top-0 left-0 w-16 h-16 border-t border-l border-white"></div>
+                        <div class="absolute bottom-0 right-0 w-16 h-16 border-b border-r border-white"></div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <h3 class="text-sm font-bold tracking-widest text-gray-500 uppercase mb-2">Nuestra Historia</h3>
+                    <h2 class="text-3xl md:text-4xl font-light text-white mb-6">Tu línea de defensa contra la incertidumbre digital</h2>
+                    <p class="text-gray-400 mb-6 font-light text-lg">
+                        Fundada con la visión de democratizar la seguridad de grado militar para empresas, Nexus Security nació de la necesidad de proteger activos digitales en un mundo cada vez más hostil.
+                    </p>
+                    <p class="text-gray-400 mb-8 font-light text-lg">
+                        Operamos bajo la premisa de "Cero Confianza", garantizando que cada acceso, dato y sistema sea rigurosamente validado. No somos solo proveedores; somos sus socios estratégicos en ciberdefensa.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-white shrink-0"></i>
+                            <span class="text-gray-300">Metodología alineada a estándares internacionales (ISO 27001, NIST).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-white shrink-0"></i>
+                            <span class="text-gray-300">Ingenieros certificados (OSCP, CISSP, CEH).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-white shrink-0"></i>
+                            <span class="text-gray-300">Soporte y monitoreo ininterrumpido 24/7/365.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- NUEVO: Valores -->
+            <div class="grid md:grid-cols-3 gap-8 mt-16 border-t border-white/10 pt-16">
+                <div class="bg-neutral-950 p-8 border border-white/5">
+                    <i data-lucide="eye" class="w-10 h-10 text-white mb-4"></i>
+                    <h4 class="text-xl font-medium text-white mb-3">Visión</h4>
+                    <p class="text-sm text-gray-400">Ser el estándar global en protección de infraestructuras digitales, creando un ecosistema empresarial donde la tecnología opere libre de amenazas.</p>
+                </div>
+                <div class="bg-neutral-950 p-8 border border-white/5">
+                    <i data-lucide="target" class="w-10 h-10 text-white mb-4"></i>
+                    <h4 class="text-xl font-medium text-white mb-3">Misión</h4>
+                    <p class="text-sm text-gray-400">Proteger el valor y la continuidad de nuestros clientes mediante inteligencia de amenazas avanzada y estrategias de mitigación proactivas.</p>
+                </div>
+                <div class="bg-neutral-950 p-8 border border-white/5">
+                    <i data-lucide="diamond" class="w-10 h-10 text-white mb-4"></i>
+                    <h4 class="text-xl font-medium text-white mb-3">Valores</h4>
+                    <p class="text-sm text-gray-400">Integridad absoluta, confidencialidad estricta, innovación constante y una devoción inquebrantable por el éxito y seguridad de nuestros clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-neutral-950 border-t border-white/5 pt-32 min-h-screen">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl">
+            <div class="grid lg:grid-cols-2 gap-16">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-sm font-bold tracking-widest text-gray-500 uppercase mb-2">Inicia el protocolo</h3>
+                    <h2 class="text-3xl md:text-4xl font-light text-white mb-6">Protege tu infraestructura hoy</h2>
+                    <p class="text-gray-400 mb-10">
+                        Un consultor de seguridad se comunicará contigo para evaluar tu postura de seguridad actual de manera confidencial y sin compromiso.
+                    </p>
+
+                    <div class="space-y-6 mb-12">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/5 flex items-center justify-center border border-white/10">
+                                <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Email seguro</p>
+                                <p class="text-white font-medium">nexussecurity2026@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/5 flex items-center justify-center border border-white/10">
+                                <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Línea de emergencia 24/7</p>
+                                <p class="text-white font-medium">+1 (800) 555-NEXUS</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/5 flex items-center justify-center border border-white/10">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Centro de Operaciones (SOC)</p>
+                                <p class="text-white font-medium">Samaná, República Dominicana</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NUEVO: Horario de Atención -->
+                    <div class="border-t border-white/10 pt-8">
+                        <h4 class="text-lg font-medium text-white mb-4">Disponibilidad Operativa</h4>
+                        <div class="flex justify-between items-center text-sm text-gray-400 mb-3 bg-black p-3 border border-white/5">
+                            <span class="flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-green-500"></i> Monitoreo SOC:</span>
+                            <span class="text-white font-medium">24 / 7 / 365</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-400 bg-black p-3 border border-white/5">
+                            <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-gray-500"></i> Consultoría Comercial:</span>
+                            <span class="text-white font-medium">Lun - Vie, 9:00 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-black border border-white/10 p-8 h-fit">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Nombre Completo</label>
+                                <input type="text" name="Nombre" required class="w-full bg-neutral-900 border border-white/10 text-white px-4 py-3 focus:outline-none focus:border-white transition-colors" placeholder="Ej. John Doe" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Empresa</label>
+                                <input type="text" name="Empresa" class="w-full bg-neutral-900 border border-white/10 text-white px-4 py-3 focus:outline-none focus:border-white transition-colors" placeholder="Ej. Acme Corp" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Correo Corporativo</label>
+                            <input type="email" name="Correo" required class="w-full bg-neutral-900 border border-white/10 text-white px-4 py-3 focus:outline-none focus:border-white transition-colors" placeholder="correo@empresa.com" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Mensaje / Requerimiento</label>
+                            <textarea rows="4" name="Mensaje" required class="w-full bg-neutral-900 border border-white/10 text-white px-4 py-3 focus:outline-none focus:border-white transition-colors resize-none" placeholder="Describe brevemente tus necesidades de seguridad..."></textarea>
+                        </div>
+                        
+                        <button id="submit-btn" type="submit" class="w-full bg-white text-black font-bold py-4 hover:bg-gray-200 transition-colors uppercase tracking-widest text-sm flex justify-center items-center gap-2">
+                            <span>Enviar Mensaje</span>
+                        </button>
+                    </form>
+
+                    <!-- Mensaje de Éxito (Oculto por defecto) -->
+                    <div id="success-message" class="hidden flex-col items-center justify-center text-center py-10 h-full animate-fade-in">
+                        <i data-lucide="check-circle" class="w-16 h-16 text-green-500 mb-4"></i>
+                        <h3 class="text-2xl font-light text-white mb-2">¡Casi listo!</h3>
+                        <p class="text-gray-400 mb-8">Se ha abierto tu aplicación de correo con los datos listos. Por favor dale a "Enviar" desde allí.</p>
+                        <button id="reset-form-btn" class="px-6 py-3 border border-white/20 text-white hover:bg-white/10 transition-colors uppercase tracking-widest text-xs">
+                            Volver al formulario
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-white/10 text-center md:text-left">
+        <div class="container mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center justify-center gap-2">
+                <!-- Se reemplazó el icono genérico del footer por tu imagen -->
+                <img src="icono.jpeg" alt="Nexus" class="w-6 h-6 object-contain opacity-50 grayscale" onerror="this.onerror=null; this.style.display='none';">
+                <span class="font-serif font-bold tracking-widest text-gray-500 uppercase">Nexus Security</span>
+            </div>
+            <p class="text-gray-600 text-sm">
+                &copy; <span id="year"></span> Nexus Security. Todos los derechos reservados.
+            </p>
+            <div class="flex gap-4 text-sm text-gray-600">
+                <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                <a href="#" class="hover:text-white transition-colors">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts para interactividad y pestañas -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Poner el año actual en el footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // --- SISTEMA DE PESTAÑAS (TABS / MULTIPÁGINA) ---
+        const sectionsConfig = {
+            'home': 'flex',
+            'services': 'block',
+            'about': 'block',
+            'contact': 'block'
+        };
+
+        function navigateTo(sectionId) {
+            Object.keys(sectionsConfig).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.style.display = sectionsConfig[sectionId];
+                window.scrollTo(0, 0); 
+            }
+
+            history.pushState(null, null, `#${sectionId}`);
+            
+            const nav = document.getElementById('navbar');
+            if (sectionId !== 'home') {
+                nav.classList.add('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-2');
+                nav.classList.remove('bg-transparent', 'py-4');
+            } else if (window.scrollY <= 50) {
+                nav.classList.add('bg-transparent', 'py-4');
+                nav.classList.remove('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-2');
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href').substring(1);
+                if (sectionsConfig[targetId]) {
+                    e.preventDefault();
+                    navigateTo(targetId);
+                }
+            });
+        });
+
+        function handleRouting() {
+            const hash = window.location.hash.substring(1);
+            if (sectionsConfig[hash]) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home');
+            }
+        }
+        window.addEventListener('load', handleRouting);
+        window.addEventListener('popstate', handleRouting);
+
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            const currentHash = window.location.hash.substring(1) || 'home';
+            if (currentHash !== 'home') return;
+
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-2');
+                nav.classList.remove('bg-transparent', 'py-4');
+            } else {
+                nav.classList.add('bg-transparent', 'py-4');
+                nav.classList.remove('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-2');
+            }
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // --- LÓGICA DEL FORMULARIO DE CONTACTO (ENVÍO DIRECTO) ---
+        const contactForm = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Evitar que la página se recargue
+
+                // Recolectar datos del formulario
+                const formData = new FormData(contactForm);
+                const nombre = formData.get('Nombre');
+                const empresa = formData.get('Empresa') || 'No especificada';
+                const correo = formData.get('Correo');
+                const mensaje = formData.get('Mensaje');
+
+                // Preparar los datos para el correo
+                const correoDestino = "nexussecurity2026@gmail.com";
+                const asunto = encodeURIComponent(`Nuevo Requerimiento - ${nombre}`);
+                const cuerpo = encodeURIComponent(
+                    `Nombre: ${nombre}\n` +
+                    `Empresa: ${empresa}\n` +
+                    `Correo de contacto: ${correo}\n\n` +
+                    `Requerimiento:\n${mensaje}`
+                );
+
+                // Abrir la aplicación de correo por defecto del usuario
+                window.location.href = `mailto:${correoDestino}?subject=${asunto}&body=${cuerpo}`;
+                
+                // Mostrar mensaje de éxito en la web
+                contactForm.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                successMessage.classList.add('flex');
+            });
+        }
+
+        if (resetFormBtn) {
+            resetFormBtn.addEventListener('click', function() {
+                contactForm.reset(); 
+                successMessage.classList.add('hidden');
+                successMessage.classList.remove('flex');
+                contactForm.classList.remove('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
